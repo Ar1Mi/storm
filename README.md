@@ -1,52 +1,58 @@
-# Шторм
+# Storm
 
-Браузерная игра-миниатюра. Маленький буксир «Упрямый» выходит в ночной снежный шторм, находит траулер без хода, подаёт трос и ведёт его домой на маяк. Рейс занимает 6–9 минут, проиграть нельзя. Параллельный проект к «Ледоколу»: то же настроение, но вид сверху от третьего лица, как на макет.
+A miniature-style browser game. The small tug *Upryamy* ("Stubborn") heads out into a night snowstorm, finds a trawler that has lost power, gets a tow line across and brings it home to the lighthouse. A voyage takes 6–9 minutes, and you cannot lose. It is a companion to *Icebreaker*: the same mood, but in third person, seen from above like a scale model.
 
-## Запуск
+![The tug towing the trawler through the storm](docs/shots/tow.webp)
+
+Built with Vite, TypeScript (strict), Three.js and WebGL2. There are no third-party assets. The in-game text is in Russian; all of it lives in `src/strings.ts`.
+
+## Getting started
 
 ```bash
 npm install
-npm run dev -- --host   # с телефона — по адресу Network
-npm run build           # статическая сборка в dist, пути относительные
-npm test                # физика, карта, 60 рейсов автопилота
+npm run dev -- --host   # on a phone, open the Network address
+npm run build           # static build in dist, relative paths
+npm test                # physics, chart, 60 autopilot voyages
 ```
 
-Проверки в браузере (нужен Chrome, сборка раздаётся через `npm run preview`, порт 4273):
+Browser checks (require Chrome and a build served by `npm run preview` on port 4273):
 
 ```bash
-node scripts/voyage.mjs          # полный рейс ×8 в двух размерах, консоль
-node scripts/edge.mjs            # касания, клавиатура, пауза, обрыв, потеря контекста, скорость
-node scripts/look.mjs папка 'имя=390x844:8:g.world.teleport(-420)'   # снимок любой сцены
+node scripts/voyage.mjs          # full voyage at 8× speed in two sizes, console check
+node scripts/edge.mjs            # touch, keyboard, pause, line snap, context loss, frame time
+node scripts/look.mjs folder 'name=390x844:8:g.world.teleport(-420)'   # screenshot of any scene
 ```
 
-Публикация: содержимое `dist` можно положить в любую папку GitHub Pages.
+Deployment: the contents of `dist` use relative paths and are meant to work from any GitHub Pages folder. This has not been tested yet.
 
-## Управление
+## Controls
 
-| | Телефон | Компьютер |
+| | Phone | Computer |
 |---|---|---|
-| Ход | вести пальцем в любом месте, судно идёт туда | WASD, стрелки или зажатая кнопка мыши |
-| Прожектор | короткое касание моря или второй палец | мышь |
-| Приблизить | — | колесо |
-| Гудок, пауза | кнопки | пробел, Esc |
+| Move | drag anywhere, the tug heads that way | WASD, arrow keys or hold the mouse button |
+| Searchlight | tap the sea or use a second finger | mouse |
+| Zoom | — | wheel |
+| Horn, pause | buttons | Space, Esc |
 
-Трос рвётся от рывков на волне. Он краснеет и звенит раньше, чем лопнет: достаточно сбавить ход. После обрыва можно зайти ещё раз.
+The tow line snaps when a wave jerks it. It turns red and starts ringing before it breaks, so easing off is enough to save it. After a snap you can come back and try again.
 
-## Устройство
+## Structure
 
-- `src/config.ts` — все числа: волны (`SEA`), буксир, трос, путь, камера, свет, эффект макета (`MINIATURE`), уровни качества.
-- `src/sim` — мир без картинки, 60 шагов в секунду, повторяем по `seed`. `waves.ts` хранит одну таблицу волн и для физики, и для шейдера, поэтому суда качаются ровно на той воде, что в кадре.
-- `src/render` — `seaSurface` (море), `foam` (карта следов и прибоя), `propMaterial` (суда, дома, скалы), `air` (снег, лучи, брызги, трос), `post` (полоса резкости, боке, зерно), `stage` (сцена и камера).
-- `src/audio/engine.ts` — весь звук синтезируется. `src/strings.ts` — все тексты.
-- `tools` — свои модели на Python для Blender: `tug`, `trawler`, `harbor`, `rocks`; общие формы и запекание в `tools/lib`. Чужих ассетов нет.
+- `src/config.ts`: every number, including waves (`SEA`), tug, tow line, route, camera, light, the scale-model effect (`MINIATURE`) and quality levels.
+- `src/sim`: the world without graphics, 60 steps per second, reproducible by `seed`. `waves.ts` holds one wave table for both the physics and the shader, so the ships ride exactly the water you see.
+- `src/render`: `seaSurface` (sea), `foam` (map of wakes and surf), `propMaterial` (ships, houses, rocks), `air` (snow, beams, spray, tow line), `post` (focus band, bokeh, grain), `stage` (scene and camera).
+- `src/audio/engine.ts`: all sound is synthesised. `src/strings.ts`: all text.
+- `tools`: the project's own models, written in Python for Blender: `tug`, `trawler`, `harbor`, `rocks`. Shared shapes and baking are in `tools/lib`.
 
-Пересобрать модель (Blender 5, `cwebp` в PATH):
+Rebuilding a model (Blender 5, `cwebp` in PATH):
 
 ```bash
-blender -b -P tools/tug/build.py                       # запечь и записать в src/assets
-blender -b -P tools/tug/build.py -- --preview /tmp     # только посмотреть
+blender -b -P tools/tug/build.py                       # bake and write to src/assets
+blender -b -P tools/tug/build.py -- --preview /tmp     # preview only
 ```
 
-Место прожектора записано дважды: `LIGHT.spotLocal` в `src/config.ts` и `SPOT` в `tools/tug/tug.py`.
+The searchlight position is stored twice: `LIGHT.spotLocal` in `src/config.ts` and `SPOT` in `tools/tug/tug.py`.
 
-Отладка: `?debug=1` (телепорт, автопилот, ускорение), `&seed=5`, `&q=low|mid|high`.
+Debugging: `?debug=1` (teleport, autopilot, time acceleration), `&seed=5`, `&q=low|mid|high`.
+
+Development log: [docs/PROGRESS.md](docs/PROGRESS.md).
