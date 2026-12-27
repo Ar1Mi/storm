@@ -18,10 +18,11 @@ Chrome on a MacBook M1 Pro with phone emulation; the figures are printed by `scr
 - 12 tests, 60 autopilot voyages: 5.7–9 min
 - Full voyage in the browser at 390×844 and 1440×900 with a clean console; at most 42 draw calls and 262k triangles
 - Frame at 390×844 ×3: p95 10 ms (high without throttling, mid with 4× CPU throttling)
+- Published at https://ar1mi.github.io/storm/ (GitHub Pages, on every push to `main`): two full autopilot voyages there with a clean console, 1.8 MB download
 - Sound: peak 0.88, below full scale; not judged by ear
 
 ## Not checked
-A real phone and Safari, sound by ear, deployment to GitHub Pages, a playthrough by a person (the tow line was balanced with the autopilot).
+A real phone and Safari, sound by ear, a playthrough by a person (the tow line was balanced with the autopilot).
 
 ## Pitfalls
 - A particle in the last frame of its life: `(1 - a) ** 1.4` with a > 1 gives NaN and a white flash across the whole glow

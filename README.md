@@ -1,5 +1,7 @@
 # Storm
 
+**[Play in the browser](https://ar1mi.github.io/storm/)** (phone or computer, headphones recommended)
+
 A miniature-style browser game. The small tug *Upryamy* ("Stubborn") heads out into a night snowstorm, finds a trawler that has lost power, gets a tow line across and brings it home to the lighthouse. A voyage takes 6–9 minutes, and you cannot lose. It is a companion to *Icebreaker*: the same mood, but in third person, seen from above like a scale model.
 
 ![The tug towing the trawler through the storm](docs/shots/tow.webp)
@@ -23,7 +25,7 @@ node scripts/edge.mjs            # touch, keyboard, pause, line snap, context lo
 node scripts/look.mjs folder 'name=390x844:8:g.world.teleport(-420)'   # screenshot of any scene
 ```
 
-Deployment: the contents of `dist` use relative paths and are meant to work from any GitHub Pages folder. This has not been tested yet.
+Deployment: every push to `main` is built and published to GitHub Pages by `.github/workflows/pages.yml`.
 
 ## Controls
 
